@@ -1,27 +1,11 @@
 // Inspired by https://delba.dev/blog/next-blog-build-time-syntax-highlighting
-import { defineDocumentType } from "contentlayer/source-files";
+import { defineDocumentType } from "contentlayer2/source-files";
 import GithubSlugger from "github-slugger";
 
 import { calculateReadingTime } from "../utils";
 import { Author } from "./author";
 import { Series } from "./series";
-
-export const tagOptions = [
-  "starter",
-  "development",
-  "docs",
-  "freelancing",
-  "opinion",
-  "jamstack",
-  "frontend",
-  "development",
-  "javascript",
-  "typescript",
-  "react",
-  "nextjs",
-  "gatsby",
-  "tailwindcss",
-];
+import { tagOptions } from "./tags";
 
 export const Post = defineDocumentType(() => ({
   name: "Post",

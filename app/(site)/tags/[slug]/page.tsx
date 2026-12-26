@@ -20,15 +20,16 @@ async function getSortedArticles(): Promise<Post[]> {
 }
 
 // Dynamic metadata for the page
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
   return {
-    title: `All posts in ${params.slug}`,
-    description: `All posts in ${params.slug}`,
+    title: `All posts in ${slug}`,
+    description: `All posts in ${slug}`,
   };
 }
 
-export default async function TagPage({ params }: { params: { slug: string } }) {
-  const tag = params.slug;
+export default async function TagPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug: tag } = await params;
 
   const posts = allPosts
     .filter((post) => post.status === "published")

@@ -1,11 +1,10 @@
 // @ts-check
 
-const { withContentlayer } = require("next-contentlayer");
+const { withContentlayer } = require("next-contentlayer2");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
   rewrites: async () => [
     {
       source: "/posts/test",

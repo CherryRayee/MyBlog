@@ -6,12 +6,10 @@ import { format, parseISO } from "date-fns";
 import { Mdx } from "@/components/mdx";
 
 interface PageProps {
-  params: {
-    slug: string;
-  };
+  params: Promise<{ slug: string }>;
 }
 
-async function getPageFromParams(params: PageProps["params"]) {
+async function getPageFromParams(params: Awaited<PageProps["params"]>) {
   const page = allPages.find((page) => page.slug === params.slug);
 
   if (!page) {
@@ -22,7 +20,7 @@ async function getPageFromParams(params: PageProps["params"]) {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const page = await getPageFromParams(params);
+  const page = await getPageFromParams(await params);
 
   if (!page) {
     return {};
@@ -34,14 +32,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export async function generateStaticParams(): Promise<PageProps["params"][]> {
+export async function generateStaticParams(): Promise<Awaited<PageProps["params"]>[]> {
   return allPages.map((page) => ({
     slug: page.slug,
   }));
 }
 
 export default async function PagePage({ params }: PageProps) {
-  const page = await getPageFromParams(params);
+  const page = await getPageFromParams(await params);
 
   if (!page || (process.env.NODE_ENV === "development" && page.status !== "published")) {
     notFound();

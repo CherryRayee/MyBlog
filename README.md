@@ -57,6 +57,8 @@ So I decided to build a solution that I would use myself. This is the result.
 
 ## Getting Started
 
+Use Node.js 24 and pnpm to install and build the site.
+
 If you want to see how I set up this template for my own digital garden, you can check out [this commit](https://github.com/thedevdavid/website-2023/commit/fb10942d424a1389f9c4c1605849e45ff718656d) with all the changes.
 
 1. Use the repo as a template
@@ -208,7 +210,6 @@ Note: DO NOT overdo it. You can easily make images look bad with lossy compressi
 - [Praveen kumars's Blog](https://sumandeepuniversity.org) - [Source](https://github.com/gramythedj/digital-garden)
 - [Steven Selolo's Blog](https://stevenselolo.com/) - [Source](https://github.com/StevenPss/website-2023)
 - [Marton's Blog](https://www.martondobos.com/) - [Source](https://github.com/dobosmarton/digital-garden)
-
 
 **Create a PR and add your blog to this list if you're using the template!**
 

@@ -17,12 +17,10 @@ import { SocialShare } from "@/components/social-share";
 import { TableOfContents } from "@/components/table-of-contents";
 
 interface PostProps {
-  params: {
-    slug: string;
-  };
+  params: Promise<{ slug: string }>;
 }
 
-async function getPostFromParams(params: PostProps["params"]): Promise<any> {
+async function getPostFromParams(params: Awaited<PostProps["params"]>): Promise<any> {
   const post = allPosts.find((post) => post.slug === params.slug);
 
   if (!post) {
@@ -50,7 +48,7 @@ async function getPostFromParams(params: PostProps["params"]): Promise<any> {
 }
 
 export async function generateMetadata({ params }: PostProps): Promise<Metadata> {
-  const post = await getPostFromParams(params);
+  const post = await getPostFromParams(await params);
 
   if (!post) {
     return {};
@@ -64,14 +62,14 @@ export async function generateMetadata({ params }: PostProps): Promise<Metadata>
   };
 }
 
-export async function generateStaticParams(): Promise<PostProps["params"][]> {
+export async function generateStaticParams(): Promise<Awaited<PostProps["params"]>[]> {
   return allPosts.map((post) => ({
-    slug: `/posts/${post._raw.flattenedPath}`,
+    slug: post.slug,
   }));
 }
 
 export default async function PostPage({ params }: PostProps) {
-  const post = await getPostFromParams(params);
+  const post = await getPostFromParams(await params);
 
   if (!post || (process.env.NODE_ENV === "development" && post.status !== "published")) {
     notFound();

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { SocialProfile } from "@/types";
-import type { SimpleIcon } from "simple-icons";
 import * as Icons from "simple-icons";
 
 import { cn } from "@/lib/utils";
@@ -16,8 +15,8 @@ export function SocialButton({ platform, ...props }: SocialButtonProps) {
   const platformIconIdentifier = `si${platformCamel}`;
 
   const renderIcon = () => {
-    const icon: SimpleIcon = Icons[platformIconIdentifier as keyof typeof Icons];
-    if (!icon) {
+    const icon = Icons[platformIconIdentifier as keyof typeof Icons];
+    if (!icon || !("path" in icon) || typeof icon.path !== "string") {
       return null;
     }
     return (
