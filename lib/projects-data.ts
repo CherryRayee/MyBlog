@@ -1,31 +1,82 @@
-/*
- * @Description: Rui's codes.
- * @Author: Qian Rui rqian20@fudan.edu.cn
- * @version: 1.0
- * @Date: 2025-09-25 09:26:25
- * @LastEditors: Qian Rui rqian20@fudan.edu.cn
- * @LastEditTime: 2025-09-25 19:22:51
- */
-export const projects = [
+export interface Project {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  details: string;
+  topics: string[];
+  featured: boolean;
+  resource?: {
+    href: string;
+    label: string;
+  };
+}
+
+export const projects: Project[] = [
   {
-    title: "Autonomous driving",
-    description: `SLAM, World Model, Digital Twins`,
-    href: "https://productengineerjobs.co",
-    mediaSrc: "/project-pejobs.png",
-    mediaType: "image",
+    id: "bev-perception",
+    title: "BEV perception",
+    category: "AUTONOMOUS DRIVING",
+    description: "Six months working on bird's-eye-view perception for autonomous driving.",
+    details:
+      "My experience also includes camera calibration and monitoring for autonomous-driving systems at Bosch China.",
+    topics: ["Perception", "BEV", "Calibration"],
+    featured: false,
   },
   {
-    title: "Digital Human",
-    description: `An open source blogging (digital gardening) template for developers using Next.js app router, MDX, Contentlayer, Tailwind CSS, @shadcn/ui, Lucide Icons, and more.`,
-    href: "https://github.com/thedevdavid/digital-garden",
-    mediaSrc: "/project-garden.mp4",
-    mediaType: "video",
+    id: "ul-slam",
+    title: "UL-SLAM",
+    category: "VISUAL SLAM",
+    description:
+      "A monocular SLAM system that combines points, structural and non-structural lines, and geometric constraints for localization in challenging environments.",
+    details:
+      "The system uses line matching, robust triangulation, and structural constraints to improve localization and mapping in structured, low-texture scenes.",
+    topics: ["Monocular SLAM", "Point-line features", "Geometric optimization"],
+    featured: true,
+    resource: {
+      href: "https://ieeexplore.ieee.org/document/10488029",
+      label: "Read the paper",
+    },
   },
   {
-    title: "Medical Robots",
-    description: `An open source blogging (digital gardening) template for developers using Next.js app router, MDX, Contentlayer, Tailwind CSS, @shadcn/ui, Lucide Icons, and more.`,
-    href: "https://github.com/thedevdavid/digital-garden",
-    mediaSrc: "/project-garden.mp4",
-    mediaType: "video",
+    id: "fa-barf",
+    title: "FA-BARF",
+    category: "NEURAL RECONSTRUCTION",
+    description:
+      "Frequency-adaptive bundle adjustment jointly refines camera poses and NeRF representations from noisy initial poses.",
+    details:
+      "The method uses spatial uncertainty to adapt frequency filtering, improving the stability of joint pose and scene optimization.",
+    topics: ["NeRF", "Bundle adjustment", "Pose estimation"],
+    featured: true,
+    resource: {
+      href: "https://arxiv.org/abs/2503.12086",
+      label: "View the preprint",
+    },
+  },
+  {
+    id: "gs-mappoints-slam",
+    title: "GS-MapPoints Coupling SLAM",
+    category: "GAUSSIAN SPLATTING",
+    description:
+      "An incremental map representation combining Gaussian Splatting with ORB-SLAM3, built with C++, CUDA, and OpenGL.",
+    details:
+      "A research collaboration with Tsinghua University and TUM's CAMP Lab exploring Gaussian and point-based representations for SLAM.",
+    topics: ["Gaussian Splatting", "ORB-SLAM3", "C++ / CUDA / OpenGL"],
+    featured: true,
+    resource: {
+      href: "https://github.com/eleanorchienqr/gs_orb",
+      label: "Explore the code",
+    },
+  },
+  {
+    id: "dynamic-urban-reconstruction",
+    title: "Dynamic urban reconstruction",
+    category: "RECONSTRUCTION & SIMULATION",
+    description:
+      "Thesis work on Gaussian Splatting for dynamic streetscapes. At ZERON, I also worked on driving-scene reconstruction for simulation.",
+    details:
+      "The thesis research combines vehicle-motion constraints and geometric propagation to model moving vehicles and weak-texture backgrounds.",
+    topics: ["3D Gaussian Splatting", "Dynamic scenes", "Simulation"],
+    featured: true,
   },
 ];

@@ -4,6 +4,8 @@ import { useMDXComponent } from "next-contentlayer/hooks";
 import type { TweetProps } from "react-tweet";
 import { Tweet } from "react-tweet";
 
+import { NowProfile } from "@/components/now-profile";
+
 import { AbstractBox } from "./abstract-box";
 import { Citation, Reference, ReferenceList } from "./citation";
 import { Highlight } from "./highlight";
@@ -32,6 +34,7 @@ const components = {
   ReferenceList,
   Highlight,
   NewsletterCTA,
+  NowProfile,
   TextJustified,
   YouTubeVideo,
   // a: CustomLink,

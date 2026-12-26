@@ -8,7 +8,7 @@
  */
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin, Pencil } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 
 import siteMetadata, { defaultAuthor } from "@/lib/metadata";
 import { projects } from "@/lib/projects-data";
@@ -52,29 +52,15 @@ export function Sidebar({ className, ...props }: CardProps) {
         </CardHeader>
         <CardContent className="grid gap-4">
           {projects.slice(0, siteMetadata.projectsOnHomePage).map((project) => (
-            <Link
-              href={project.href}
-              target="_blank"
-              key={project.title.trim()}
-              className="flex items-center rounded-md pl-2 hover:bg-background/40 hover:backdrop-blur-lg"
+            <a
+              href={`/projects#${project.id}`}
+              key={project.id}
+              className="flex items-center gap-3 rounded-md px-2 py-2 hover:bg-background/40 hover:backdrop-blur-lg"
             >
-              <Pencil />
-              <p className="ml-2 mr-auto text-sm font-medium leading-none">{project.title}</p>
-              {project.mediaType === "video" ? (
-                <video autoPlay loop muted playsInline className="h-16 w-16 rounded-md object-cover">
-                  <source src="/project-garden.webm" type="video/webm" />
-                  <source src="/project-garden.mp4" type="video/mp4" />
-                </video>
-              ) : (
-                <Image
-                  src={project.mediaSrc}
-                  alt={project.title}
-                  width={56}
-                  height={56}
-                  className="h-16 w-16 rounded-md object-cover"
-                />
-              )}
-            </Link>
+              <span className="h-2 w-2 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
+              <span className="mr-auto text-sm font-medium">{project.title}</span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            </a>
           ))}
         </CardContent>
         <Separator />

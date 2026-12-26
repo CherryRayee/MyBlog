@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Mail } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 
 import siteMetadata, { defaultAuthor } from "@/lib/metadata";
 import { projects } from "@/lib/projects-data";
@@ -7,7 +7,6 @@ import { CopyButton } from "@/components/copy-button";
 import NewsletterSubscribe from "@/components/newsletter-subscribe";
 import { Signature } from "@/components/signature";
 import { SocialButton } from "@/components/social-button";
-import { SpotlightCard } from "@/components/spotlight-card";
 
 export default async function SocialPage() {
   return (
@@ -22,9 +21,19 @@ export default async function SocialPage() {
             </div>
           </div>
           <h2 className="mb-2 mt-6 font-heading text-2xl font-bold">My projects</h2>
-          <div className="grid items-stretch gap-4 md:grid-cols-2">
+          <div className="grid w-full max-w-2xl items-stretch gap-4 md:grid-cols-2">
             {projects.map((item) => (
-              <SpotlightCard key={item.href} {...item} />
+              <a
+                key={item.id}
+                href={`/projects#${item.id}`}
+                className="flex items-center justify-between gap-3 rounded-lg border bg-card p-5 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span>
+                  <span className="block font-semibold">{item.title}</span>
+                  <span className="mt-1 block text-xs text-muted-foreground">{item.category}</span>
+                </span>
+                <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </a>
             ))}
           </div>
           <h2 className="mb-2 mt-6 font-heading text-2xl font-bold">My socials</h2>
